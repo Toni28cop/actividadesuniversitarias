@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Reservas Culturales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h4>Gestión de Reservas - Bienestar Universitario</h4>
+      </div>
+      <div class="card-body">
+        <form id="formularioReserva" class="row g-3">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre Completo del Estudiante</label>
+            <input type="text" id="nombre" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="matricula" class="form-label">Código de Matrícula</label>
+            <input type="text"
+                   id="matricula"
+                   class="form-control"
+                   maxlength="8"
+                   required
+                   title="Ingrese 8 caracteres alfanuméricos">
+          </div>
+          <div class="col-md-6">
+            <label for="actividad" class="form-label">Tipo de Actividad</label>
+            <select id="actividad" class="form-select" required>
+                <option value="" disabled selected>Seleccione una actividad...</option>
+                <option value="Teatro">Teatro</option>
+                <option value="Taller de Dibujo">Taller de Dibujo</option>
+                <option value="Club de Lectura">Club de Lectura</option>
+                <option value="Excursión Cultural">Excursión Cultural</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="fecha" class="form-label">Fecha de la Actividad</label>
+            <input type="date" id="fecha" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <button type="button" onclick="registrarReserva()" class="btn btn-success">Registrar Reserva</button>
+            <button type="button" onclick="cancelarEdicion()" id="cancelarBtn" class="btn btn-secondary d-none">Cancelar Edición</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card mt-4 shadow">
+      <div class="card-header bg-secondary text-white">
+        <h5>Reservas Registradas</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Nombre del Estudiante</th>
+              <th>Código de Matrícula</th>
+              <th>Actividad</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaReservas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
